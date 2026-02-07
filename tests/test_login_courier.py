@@ -1,7 +1,4 @@
 import allure
-import pytest
-from api.courier_api import CourierAPI
-from helpers.courier_helpers import CourierHelper
 from constants import STATUS_OK, STATUS_BAD_REQUEST, STATUS_NOT_FOUND
 
 
@@ -14,8 +11,8 @@ class TestLoginCourier:
     def test_login_courier_success(self, courier_api, created_courier):
         """Тест успешной авторизации курьера"""
         credentials = {
-            "login": created_courier["login"],
-            "password": created_courier["password"]
+            "login": created_courier["data"]["login"],
+            "password": created_courier["data"]["password"]
         }
         
         response = courier_api.login_courier(credentials)
@@ -37,7 +34,7 @@ class TestLoginCourier:
     def test_login_courier_without_login(self, courier_api, created_courier):
         """Тест авторизации без логина"""
         credentials = {
-            "password": created_courier["password"]
+            "password": created_courier["data"]["password"]
         }
         
         response = courier_api.login_courier(credentials)
@@ -55,7 +52,7 @@ class TestLoginCourier:
     def test_login_courier_without_password(self, courier_api, created_courier):
         """Тест авторизации без пароля"""
         credentials = {
-            "login": created_courier["login"]
+            "login": created_courier["data"]["login"]
         }
         
         response = courier_api.login_courier(credentials)
@@ -74,7 +71,7 @@ class TestLoginCourier:
         """Тест авторизации с неправильным логином"""
         credentials = {
             "login": "wrong_login_12345",
-            "password": created_courier["password"]
+            "password": created_courier["data"]["password"]
         }
         
         response = courier_api.login_courier(credentials)
@@ -92,7 +89,7 @@ class TestLoginCourier:
     def test_login_courier_with_wrong_password(self, courier_api, created_courier):
         """Тест авторизации с неправильным паролем"""
         credentials = {
-            "login": created_courier["login"],
+            "login": created_courier["data"]["login"],
             "password": "wrong_password_12345"
         }
         

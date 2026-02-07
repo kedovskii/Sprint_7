@@ -1,23 +1,11 @@
 import allure
 import pytest
-from api.order_api import OrderAPI
-from helpers.order_helpers import OrderHelper
 from constants import STATUS_CREATED
 
 
 @allure.feature("Создание заказа")
 class TestCreateOrder:
     """Тесты для проверки создания заказа"""
-    
-    @pytest.fixture
-    def order_api(self):
-        """Фикстура для API заказов"""
-        return OrderAPI()
-    
-    @pytest.fixture
-    def order_helper(self):
-        """Фикстура для вспомогательных функций заказов"""
-        return OrderHelper()
     
     @allure.title("Параметризованный тест создания заказа с разными цветами")
     @allure.description("Проверяем все варианты указания цвета через параметризацию")

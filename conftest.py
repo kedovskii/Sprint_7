@@ -1,7 +1,8 @@
 import pytest
-import requests
-from helpers.courier_helpers import CourierHelper
 from api.courier_api import CourierAPI
+from api.order_api import OrderAPI
+from helpers.courier_helpers import CourierHelper
+from helpers.order_helpers import OrderHelper
 
 
 @pytest.fixture
@@ -15,12 +16,22 @@ def courier_helper():
 
 
 @pytest.fixture
+def order_api():
+    return OrderAPI()
+
+
+@pytest.fixture
+def order_helper():
+    return OrderHelper()
+
+
+@pytest.fixture
 def created_courier(courier_api, courier_helper):
     """Создает курьера, удаляет после теста"""
     courier_data = courier_helper.generate_courier_data()
     response = courier_api.create_courier(courier_data)
     
-    yield courier_data
+    yield {"data": courier_data, "response": response}
     
     # Удаляем курьера после теста
     if response.status_code == 201:

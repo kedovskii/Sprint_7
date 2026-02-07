@@ -1,17 +1,10 @@
 import allure
-import pytest
-from api.order_api import OrderAPI
 from constants import STATUS_OK
 
 
 @allure.feature("Список заказов")
 class TestOrdersList:
     """Тесты для проверки получения списка заказов"""
-    
-    @pytest.fixture
-    def order_api(self):
-        """Фикстура для API заказов"""
-        return OrderAPI()
     
     @allure.title("Проверь, что в тело ответа возвращается список заказов")
     @allure.description("Проверяем, что API возвращает список заказов")
