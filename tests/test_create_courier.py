@@ -8,9 +8,15 @@ class TestCreateCourier:
     
     @allure.title("Проверь1: Курьера можно создать")
     @allure.description("Проверяем успешное создание курьера с валидными данными")
-    def test_create_courier_success(self, created_courier):
+    def test_create_courier_success(self, courier_api, courier_helper, courier_cleanup):
         """Тест создания курьера с валидными данными"""
-        response = created_courier["response"]
+        # Проверь1: курьера можно создать
+        courier_data = courier_helper.generate_courier_data()
+        
+        # Регистрируем курьера для автоматического удаления после теста
+        courier_cleanup(courier_data)
+        
+        response = courier_api.create_courier(courier_data)
         
         # Проверь4: запрос возвращает правильный код ответа 
         # Проверяем статус код
